@@ -11200,3 +11200,7 @@ footer.footer .social-link:hover {
 
   border: 1px solid rgba(255, 255, 255, 0.08); /* тонкая светлая рамка, подчёркивает "стекло" */
 }
+
+.collapse {
+  margin-left: 3%;
+}
