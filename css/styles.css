@@ -11227,3 +11227,10 @@ footer.footer .social-link:hover {
   border-color: #f47b0f;
   background-color: rgba(244, 123, 15, 0.1);
 }
+
+.sysreq-icon {
+  color: #f47b0f;
+  font-size: 1.2em;
+  margin-right: 0.5rem;
+  vertical-align: -0.15em;   /* выравнивание по baseline текста */
+}
