@@ -11232,5 +11232,17 @@ footer.footer .social-link:hover {
   color: #f47b0f;
   font-size: 1.2em;
   margin-right: 0.5rem;
-  vertical-align: -0.15em;   /* выравнивание по baseline текста */
+  vertical-align: -0.15em;   
+}
+
+.video-col {
+  display: flex;
+  justify-content: center;
+}
+
+.video-col .tiktok-embed {
+  margin: 0 0 1.5rem;
+  min-width: 0 !important;   
+  width: 100%;
+  max-width: 605px;
 }
