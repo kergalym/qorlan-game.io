@@ -11180,3 +11180,23 @@ footer.footer .social-link:hover {
   padding-bottom: 3%;
   padding-right: 4%;
 }
+
+.navbar-dark .navbar-nav .nav-link.navbtn-orange,
+.navbar-dark .navbar-nav .active > .nav-link.navbtn-orange {
+  color: #f47b0f;
+}
+
+.navbar-dark .navbar-nav .nav-link.navbtn-orange {
+  font-size: 24px;
+}
+
+.navbar-floating {
+  /* 0 = полностью прозрачный, 1 = непрозрачный */
+  background-color: rgba(33, 37, 41, 0.6) !important;
+
+  /* размытие того, что находится под navbar (эффект матового стекла) */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.08); /* тонкая светлая рамка, подчёркивает "стекло" */
+}
