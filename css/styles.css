@@ -11252,3 +11252,102 @@ footer.footer .social-link:hover {
   background-color: rgba(var(--bs-black-rgb), var(--bs-bg-opacity)) !important;
   color: #fff;
 }
+
+body { padding-bottom: 72px; }
+
+.sc-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 50%;
+  min-width: 640px;      /* на узких экранах 50% слишком мало для всех элементов */
+  max-width: 100%;
+  z-index: 1040;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 16px;             /* было 24px, в узкой панели нужно компактнее */
+  padding: 0 20px;
+  background: #1c1c1c;
+  border: 1px solid #2a2a2a;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;   /* скруглены только верхние углы */
+  color: #fff;
+  font-size: 13px;
+}
+
+/* обложка и название чуть уже */
+.sc-track { width: 170px; }
+
+/* на планшетах и телефонах панель снова на всю ширину */
+@media (max-width: 991.98px) {
+  .sc-bar {
+    width: 100%;
+    min-width: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+.sc-btn {
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color .15s, background-color .15s;
+}
+.sc-btn:hover { color: #f47b0f; }
+.sc-btn:focus { outline: none; }
+.sc-btn.sc-small { font-size: 16px; width: 30px; height: 30px; }
+.sc-btn.active { color: #f47b0f; }
+.sc-btn-play { background: #111; width: 40px; height: 40px; font-size: 24px; }
+
+.sc-left { display: flex; align-items: center; gap: 6px; }
+
+/* прогресс */
+.sc-progress-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.sc-time { font-variant-numeric: tabular-nums; min-width: 34px; text-align: center; }
+.sc-progress {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  background: #4a4a4a;
+  cursor: pointer;
+}
+.sc-progress::before { /* увеличенная область клика */
+  content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px;
+}
+.sc-progress-fill { height: 100%; width: 0; background: #f47b0f; }
+.sc-progress:hover .sc-progress-fill { background: #ff9a3c; }
+
+/* громкость */
+.sc-volume { display: flex; align-items: center; }
+.sc-volume input {
+  width: 0; opacity: 0;
+  transition: width .2s, opacity .2s;
+  accent-color: #f47b0f;
+}
+.sc-volume:hover input { width: 80px; opacity: 1; margin-left: 4px; }
+
+/* обложка и название */
+.sc-track { display: flex; align-items: center; gap: 12px; min-width: 0; width: 220px; }
+.sc-track img { width: 32px; height: 32px; object-fit: cover; background: #333; }
+.sc-track-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.sc-artist { color: #999; }
+.sc-title { font-weight: 700; }
+.sc-artist, .sc-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* телефон: оставляем только главное */
+@media (max-width: 767.98px) {
+  .sc-bar { gap: 10px; padding: 0 10px; }
+  .sc-small, .sc-volume, .sc-right, .sc-time { display: none; }
+  .sc-track { width: auto; flex: 1; }
+  .sc-progress-wrap { display: none; }
+}

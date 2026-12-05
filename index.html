@@ -51,6 +51,47 @@
 </nav>
 
     <body id="page-top">
+    
+      <div class="sc-bar">
+        <!-- скрытый плеер (источник звука) -->
+        <iframe id="sc-widget" allow="autoplay" title="SoundCloud player"
+          style="position:absolute;left:-9999px;width:1px;height:1px;border:0"
+          src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/galym-kerimbekov/sets/qorlan-daughter-of-the-steppes&visual=false&hide_related=true&show_comments=false"></iframe>
+    
+        <div class="sc-left">
+          <button id="sc-prev" class="sc-btn" aria-label="Previous"><i class="bi bi-skip-start-fill"></i></button>
+          <button id="sc-play" class="sc-btn sc-btn-play" aria-label="Play"><i class="bi bi-play-fill"></i></button>
+          <button id="sc-next" class="sc-btn" aria-label="Next"><i class="bi bi-skip-end-fill"></i></button>
+          <button id="sc-shuffle" class="sc-btn sc-small" aria-label="Shuffle"><i class="bi bi-shuffle"></i></button>
+          <button id="sc-repeat" class="sc-btn sc-small" aria-label="Repeat"><i class="bi bi-repeat"></i></button>
+        </div>
+    
+        <div class="sc-progress-wrap">
+          <span id="sc-current" class="sc-time">0:00</span>
+          <div id="sc-progress" class="sc-progress">
+            <div id="sc-progress-fill" class="sc-progress-fill"></div>
+          </div>
+          <span id="sc-duration" class="sc-time">0:00</span>
+        </div>
+    
+        <div class="sc-volume">
+          <button id="sc-mute" class="sc-btn sc-small" aria-label="Volume"><i class="bi bi-volume-up-fill"></i></button>
+          <input id="sc-volume" type="range" min="0" max="100" value="50">
+        </div>
+    
+        <div class="sc-track">
+          <img id="sc-art" src="" alt="">
+          <div class="sc-track-text">
+            <span id="sc-artist" class="sc-artist"></span>
+            <span id="sc-title" class="sc-title">Loading...</span>
+          </div>
+        </div>
+    
+        <div class="sc-right">
+          <button id="sc-like" class="sc-btn sc-small" aria-label="Like"><i class="bi bi-heart-fill"></i></button>
+        </div>
+      </div>
+
       <script async src="https://www.tiktok.com/embed.js"></script>
         <!-- Header-->
         <header>
@@ -417,6 +458,91 @@ With each defeated enemy, her will grew stronger. Will she be able to reach the 
         <!-- Core theme JS-->
         <script src="js/scripts.js">
 
+        </script>
+
+        <script src="https://w.soundcloud.com/player/api.js"></script>
+        <script>
+            (function () {
+              const widget = SC.Widget('sc-widget');
+              const $ = id => document.getElementById(id);
+              const DEFAULT_VOLUME = 50;
+
+              let duration = 0, shuffle = false, repeat = false, muted = false, lastVolume = DEFAULT_VOLUME;
+
+              const fmt = ms => {
+                const s = Math.floor(ms / 1000);
+                return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+              };
+
+              function updateTrack() {
+                widget.getCurrentSound(s => {
+                  if (!s) return;
+                  $('sc-title').textContent = s.title;
+                  $('sc-artist').textContent = s.user ? s.user.username : '';
+                  $('sc-art').src = (s.artwork_url || (s.user && s.user.avatar_url) || '').replace('-large', '-t120x120');
+                  duration = s.duration;
+                  $('sc-duration').textContent = fmt(duration);
+                });
+              }
+
+              widget.bind(SC.Widget.Events.READY, () => {
+                widget.setVolume(DEFAULT_VOLUME);
+                updateTrack();
+              });
+
+              widget.bind(SC.Widget.Events.PLAY, () => {
+                $('sc-play').innerHTML = '<i class="bi bi-pause-fill"></i>';
+                widget.setVolume(muted ? 0 : $('sc-volume').value);
+                updateTrack();
+              });
+              widget.bind(SC.Widget.Events.PAUSE, () => {
+                $('sc-play').innerHTML = '<i class="bi bi-play-fill"></i>';
+              });
+
+              widget.bind(SC.Widget.Events.PLAY_PROGRESS, e => {
+                $('sc-current').textContent = fmt(e.currentPosition);
+                $('sc-progress-fill').style.width = (e.relativePosition * 100) + '%';
+              });
+
+              // повтор плейлиста: после последнего трека возвращаемся к первому
+              widget.bind(SC.Widget.Events.FINISH, () => {
+                if (!repeat) return;
+                widget.getSounds(list => {
+                  widget.getCurrentSoundIndex(i => {
+                    if (i >= list.length - 1) { widget.skip(0); setTimeout(() => widget.play(), 300); }
+                  });
+                });
+              });
+
+              // кнопки
+              $('sc-play').onclick = () => widget.toggle();
+              $('sc-prev').onclick = () => widget.prev();
+              $('sc-next').onclick = () => {
+                if (!shuffle) return widget.next();
+                widget.getSounds(list => widget.skip(Math.floor(Math.random() * list.length)));
+              };
+              $('sc-shuffle').onclick = e => { shuffle = !shuffle; e.currentTarget.classList.toggle('active', shuffle); };
+              $('sc-repeat').onclick = e => { repeat = !repeat; e.currentTarget.classList.toggle('active', repeat); };
+              $('sc-like').onclick = e => e.currentTarget.classList.toggle('active');
+
+              // перемотка по клику на полосу
+              $('sc-progress').addEventListener('click', e => {
+                const r = e.currentTarget.getBoundingClientRect();
+                widget.seekTo(duration * ((e.clientX - r.left) / r.width));
+              });
+
+              // громкость
+              $('sc-volume').addEventListener('input', e => {
+                lastVolume = e.target.value; muted = lastVolume == 0;
+                widget.setVolume(lastVolume);
+                $('sc-mute').innerHTML = '<i class="bi bi-volume-' + (muted ? 'mute' : 'up') + '-fill"></i>';
+              });
+              $('sc-mute').onclick = () => {
+                muted = !muted;
+                widget.setVolume(muted ? 0 : lastVolume);
+                $('sc-mute').innerHTML = '<i class="bi bi-volume-' + (muted ? 'mute' : 'up') + '-fill"></i>';
+              };
+            })();
         </script>
     </body>
 </html>
