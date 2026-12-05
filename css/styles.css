@@ -11191,16 +11191,39 @@ footer.footer .social-link:hover {
 }
 
 .navbar-floating {
-  /* 0 = полностью прозрачный, 1 = непрозрачный */
   background-color: rgba(33, 37, 41, 0.6) !important;
 
-  /* размытие того, что находится под navbar (эффект матового стекла) */
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 
-  border: 1px solid rgba(255, 255, 255, 0.08); /* тонкая светлая рамка, подчёркивает "стекло" */
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .collapse {
   margin-left: 3%;
+}
+
+.footer {
+  padding: 2rem 0;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 6px;
+  font-size: 1.4rem;
+  color: #f47b0f;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.footer-social a:hover {
+  color: #f47b0f;                      
+  border-color: #f47b0f;
+  background-color: rgba(244, 123, 15, 0.1);
 }
