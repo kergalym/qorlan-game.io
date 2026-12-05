@@ -488,7 +488,7 @@ progress {
 
 .lead {
   font-size: 1.25rem;
-  font-weight: 300;
+  font-weight: 500;
 }
 
 .display-1 {
@@ -11245,4 +11245,10 @@ footer.footer .social-link:hover {
   min-width: 0 !important;   
   width: 100%;
   max-width: 605px;
+}
+
+.sysreq-panel {
+--bs-bg-opacity: 1;
+  background-color: rgba(var(--bs-black-rgb), var(--bs-bg-opacity)) !important;
+  color: #fff;
 }
